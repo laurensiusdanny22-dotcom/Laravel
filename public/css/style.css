@@ -1,0 +1,200 @@
+/* ==== RESET DASAR ==== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  body, html {
+    height: 100%;
+    font-family: "Poppins", sans-serif;
+    color: #fff;
+    overflow-x: hidden;
+  }
+  
+  /* ==== VIDEO BACKGROUND ==== */
+  #bg-video {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+  }
+  
+  /* ==== OVERLAY TRANSPARAN ==== */
+  .overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.55);
+    z-index: -1;
+  }
+  
+  /* ==== NAVBAR ==== */
+  .navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 15px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(8px);
+    z-index: 100;
+  }
+  
+  .navbar .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+  
+  .navbar .logo img {
+    width: 45px;
+    height: 45px;
+  }
+  
+  .navbar .logo span {
+    font-size: 20px;
+    font-weight: bold;
+    color: #93c5b6;
+  }
+  
+  .navbar nav ul {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+  }
+  
+  .navbar nav ul li a {
+    text-decoration: none;
+    color: #fff;
+    font-weight: 500;
+    transition: 0.3s;
+  }
+  
+  .navbar nav ul li a:hover {
+    color: #00ffb3;
+  }
+  
+  /* ==== KONTEN UTAMA ==== */
+  .content {
+    margin-top: 120px;
+    padding: 60px 100px;
+    text-align: center;
+  }
+  
+  .content h1 {
+    font-size: 2.5em;
+    color: #00ffb3;
+  }
+  
+  .content p {
+    font-size: 1.1em;
+    line-height: 1.6;
+    max-width: 700px;
+    margin: 20px auto;
+    color: #eaeaea;
+  }
+  
+  /* ==== BUTTON ==== */
+  .btn {
+    display: inline-block;
+    padding: 12px 25px;
+    background: #00ffb3;
+    color: #000;
+    font-weight: bold;
+    border-radius: 25px;
+    text-decoration: none;
+    transition: 0.3s;
+  }
+  
+  .btn:hover {
+    background: #00cc8a;
+    color: #fff;
+  }
+  
+  /* ==== FOOTER ==== */
+  .footer {
+    position: relative;
+    text-align: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(6px);
+    font-size: 0.9em;
+  }
+  .about {
+    padding: 50px 20px;
+    color: #fff;
+    text-align: center;
+}
+
+.about h2 {
+    font-size: 2rem;
+    margin-bottom: 30px;
+}
+
+/* Grid layout untuk gunung */
+.mountain-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    justify-items: center;
+}
+
+.mountain-card {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    overflow: hidden;
+    width: 200px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.mountain-card img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    display: block;
+}
+
+.mountain-card p {
+    margin: 10px 0;
+    font-weight: 500;
+}
+
+.mountain-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+}
+.mountain-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.mountain-card.full {
+    grid-column: 1 / 4; /* card full-width di atas */
+}
+
+.mountain-card img,
+.mountain-card video {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    display: block;
+}
+
+@media (max-width: 768px) {
+    .mountain-grid {
+        grid-template-columns: 1fr; /* responsive: semua stack vertikal */
+    }
+    .mountain-card.full {
+        grid-column: 1 / 2;
+    }
+}
